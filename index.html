@@ -39,259 +39,6 @@ body {
 }
 
 /* =================================
-   LIMBO - FADING MEMORY INTRO
-================================= */
-
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  background: #030406;
-  opacity: 1;
-  visibility: visible;
-  transition:
-    opacity 1.4s ease,
-    visibility 1.4s ease;
-}
-
-#intro.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-/* Atmospheric light */
-
-.intro-atmosphere {
-  position: absolute;
-  width: 70vw;
-  height: 70vw;
-  max-width: 650px;
-  max-height: 650px;
-  border-radius: 50%;
-
-  background: radial-gradient(
-    circle,
-    rgba(145,175,205,0.10),
-    rgba(70,95,125,0.035) 38%,
-    transparent 70%
-  );
-
-  filter: blur(35px);
-  animation: atmospherePulse 5s ease-in-out infinite alternate;
-}
-
-/* Particles */
-
-.intro-particles {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.intro-particle {
-  position: absolute;
-  bottom: -12px;
-  left: var(--x);
-
-  width: var(--size);
-  height: var(--size);
-
-  border-radius: 50%;
-  background: rgba(220,235,255,0.8);
-
-  box-shadow:
-    0 0 8px rgba(180,215,255,0.5),
-    0 0 16px rgba(180,215,255,0.15);
-
-  opacity: 0;
-
-  animation:
-    particleFloat
-    var(--duration)
-    linear
-    var(--delay)
-    infinite;
-}
-
-/* Intro content */
-
-.intro-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-}
-
-/* Main title */
-
-.intro-title {
-  position: relative;
-  margin: 0;
-
-  color: #f2f2f4;
-
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(58px, 12vw, 105px);
-  font-weight: 400;
-
-  letter-spacing: 0.28em;
-  padding-left: 0.28em;
-
-  text-shadow:
-    0 0 25px rgba(210,220,255,0.12),
-    0 0 65px rgba(180,205,245,0.08);
-
-  opacity: 0;
-  filter: blur(18px);
-  transform: translateY(12px);
-
-  animation:
-    memoryReveal 2s cubic-bezier(.2,.7,.2,1) forwards;
-}
-
-/* Light passing through LIMBO */
-
-.intro-title::after {
-  content: "LIMBO";
-  position: absolute;
-  inset: 0;
-
-  color: transparent;
-
-  background: linear-gradient(
-    110deg,
-    transparent 35%,
-    rgba(255,255,255,0.8) 50%,
-    transparent 65%
-  );
-
-  background-size: 220% 100%;
-  background-position: 120% 0;
-  background-repeat: no-repeat;
-
-  -webkit-background-clip: text;
-  background-clip: text;
-
-  animation: lightSweep 1.5s ease 1.2s forwards;
-}
-
-/* Horizontal line */
-
-.intro-line {
-  width: 0;
-  height: 1px;
-
-  margin: 19px auto 17px;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(205,225,245,0.75),
-    transparent
-  );
-
-  box-shadow: 0 0 12px rgba(180,210,255,0.3);
-
-  animation: lineReveal 1.2s ease 1.8s forwards;
-}
-
-/* Subtitle */
-
-.intro-subtitle {
-  margin: 0;
-
-  color: rgba(220,230,240,0.65);
-
-  font-family: 'Manrope', sans-serif;
-  font-size: 9px;
-  font-weight: 400;
-
-  letter-spacing: 0.38em;
-  padding-left: 0.38em;
-
-  opacity: 0;
-  transform: translateY(7px);
-
-  animation: subtitleReveal 1.2s ease 2.1s forwards;
-}
-
-/* Intro animations */
-
-@keyframes memoryReveal {
-  0% {
-    opacity: 0;
-    filter: blur(18px);
-    transform: translateY(12px);
-  }
-
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
-}
-
-@keyframes lightSweep {
-  0% {
-    background-position: 120% 0;
-  }
-
-  100% {
-    background-position: -120% 0;
-  }
-}
-
-@keyframes lineReveal {
-  to {
-    width: 125px;
-  }
-}
-
-@keyframes subtitleReveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes atmospherePulse {
-  from {
-    transform: scale(.85);
-    opacity: .55;
-  }
-
-  to {
-    transform: scale(1.12);
-    opacity: 1;
-  }
-}
-
-@keyframes particleFloat {
-  0% {
-    transform: translate3d(0,0,0);
-    opacity: 0;
-  }
-
-  15% {
-    opacity: .55;
-  }
-
-  80% {
-    opacity: .35;
-  }
-
-  100% {
-    transform: translate3d(35px,-110vh,0);
-    opacity: 0;
-  }
-}
-
-/* =================================
    FILM GRAIN
 ================================= */
 
@@ -764,20 +511,6 @@ video {
     letter-spacing: 1px;
     gap: 12px;
   }
-
-  /* INTRO MOBILE */
-
-  .intro-title {
-    font-size: 60px;
-    letter-spacing: .2em;
-    padding-left: .2em;
-  }
-
-  .intro-subtitle {
-    font-size: 8px;
-    letter-spacing: .25em;
-    padding-left: .25em;
-  }
 }
 
 @media (max-width: 360px) {
@@ -797,10 +530,6 @@ video {
   .bottom-note {
     letter-spacing: 0;
   }
-
-  .intro-title {
-    font-size: 52px;
-  }
 }
 
 /* REDUCED MOTION */
@@ -810,14 +539,7 @@ video {
   #filmGrain {
     animation: none;
   }
-
-  #intro *,
-  #intro {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-
-  *, *::before, *::after {
+*, *::before, *::after {
     scroll-behavior: auto !important;
   }
 }
@@ -826,30 +548,6 @@ video {
 </head>
 
 <body>
-
-<!-- =================================
-     FADING MEMORY INTRO
-================================= -->
-
-<div id="intro">
-
-  <div class="intro-atmosphere"></div>
-
-  <div class="intro-particles" id="introParticles"></div>
-
-  <div class="intro-content">
-
-    <h1 class="intro-title">LIMBO</h1>
-
-    <div class="intro-line"></div>
-
-    <p class="intro-subtitle">
-      A PLACE BETWEEN FEELINGS
-    </p>
-
-  </div>
-
-</div>
 
 <div id="filmGrain"></div>
 <div class="vignette"></div>
@@ -966,65 +664,7 @@ video {
 <canvas id="snow"></canvas>
 
 <script>
-
-/* =================================
-   FADING MEMORY INTRO
-================================= */
-
-const intro = document.getElementById("intro");
-const introParticles = document.getElementById("introParticles");
-
-// Create floating light particles
-
-for (let i = 0; i < 35; i++) {
-
-  const particle = document.createElement("span");
-
-  particle.className = "intro-particle";
-
-  particle.style.setProperty(
-    "--x",
-    Math.random() * 100 + "%"
-  );
-
-  particle.style.setProperty(
-    "--size",
-    (1 + Math.random() * 2) + "px"
-  );
-
-  particle.style.setProperty(
-    "--duration",
-    (8 + Math.random() * 9) + "s"
-  );
-
-  particle.style.setProperty(
-    "--delay",
-    (-Math.random() * 12) + "s"
-  );
-
-  introParticles.appendChild(particle);
-}
-
-// Hide intro after the animation
-
-window.addEventListener("load", () => {
-
-  setTimeout(() => {
-
-    intro.classList.add("hide");
-
-    setTimeout(() => {
-      intro.remove();
-    }, 1500);
-
-  }, 4200);
-
-});
-
-/* =================================
-   VIDEO
-================================= */
-
+/* VIDEO */
 const player = document.getElementById("player");
 const playButton = document.getElementById("playButton");
 const playOverlay = document.getElementById("playOverlay");
@@ -1034,61 +674,41 @@ player.volume = 1;
 player.controls = false;
 
 function updatePlayButton() {
-
   if (player.paused || player.ended) {
-
     playOverlay.classList.remove("hidden");
     playButton.textContent = "▶";
-
   } else {
-
     playOverlay.classList.add("hidden");
     playButton.textContent = "Ⅱ";
-
   }
-
 }
 
 playButton.addEventListener("click", () => {
-
   if (player.paused) {
-
     player.muted = false;
-
     player.play().catch(error => {
-
       console.log("Video playback failed:", error);
-
       playOverlay.classList.remove("hidden");
-
     });
-
   } else {
-
     player.pause();
-
   }
-
 });
 
 player.addEventListener("play", updatePlayButton);
 player.addEventListener("pause", updatePlayButton);
 player.addEventListener("ended", updatePlayButton);
+updatePlayButton();
 
-/* =================================
-   TYPEWRITER
-================================= */
-
+/* TYPEWRITER */
 const typingText = document.getElementById("typingText");
 
 const messages = [
-
   "Sometimes Limbo wants you to know how much he misses you.",
   "Limbo never leaves you.",
   "Limbo loves you deeply.",
   "Limbo wants to be with you forever.",
   "Limbo wants you to love him forever."
-
 ];
 
 let messageIndex = 0;
@@ -1101,580 +721,106 @@ const pauseAfterTyping = 2500;
 const pauseAfterDeleting = 650;
 
 function typeMessage() {
-
   const currentMessage = messages[messageIndex];
 
   if (!deleting) {
-
-    typingText.textContent =
-      currentMessage.substring(0, charIndex + 1);
-
+    typingText.textContent = currentMessage.substring(0, charIndex + 1);
     charIndex++;
 
     if (charIndex === currentMessage.length) {
-
       deleting = true;
-
       setTimeout(typeMessage, pauseAfterTyping);
-
     } else {
-
       setTimeout(typeMessage, typingSpeed);
-
     }
-
   } else {
-
-    typingText.textContent =
-      currentMessage.substring(0, charIndex - 1);
-
+    typingText.textContent = currentMessage.substring(0, charIndex - 1);
     charIndex--;
 
     if (charIndex === 0) {
-
       deleting = false;
-
-      messageIndex =
-        (messageIndex + 1) % messages.length;
-
+      messageIndex = (messageIndex + 1) % messages.length;
       setTimeout(typeMessage, pauseAfterDeleting);
-
     } else {
-
       setTimeout(typeMessage, deletingSpeed);
-
     }
-
   }
-
 }
 
-window.addEventListener("load", () => {
+typeMessage();
 
-  setTimeout(typeMessage, 2800);
-
-});
-
-/* =================================
-   ETHEREAL SNOW
-================================= */
-
+/* ETHEREAL SNOW */
 const canvas = document.getElementById("snow");
 const ctx = canvas.getContext("2d");
 
 let flakes = [];
 
-function resize() {
+function resizeSnow() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  const dpr = Math.min(
-    window.devicePixelRatio || 1,
-    2
-  );
-
-  canvas.width = window.innerWidth * dpr;
-  canvas.height = window.innerHeight * dpr;
-
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
   canvas.style.width = window.innerWidth + "px";
   canvas.style.height = window.innerHeight + "px";
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
 }
 
 function createFlakes() {
-
   flakes = Array.from({ length: 42 }, () => {
-
     const depth = Math.random();
 
     return {
-
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-
       r: 0.5 + depth * 1.4,
-
       speed: 0.2 + depth * 0.45,
-
       drift: Math.random() * 0.3 - 0.15,
-
       glow: 3 + depth * 5,
-
       opacity: 0.25 + depth * 0.35,
-
       pulse: Math.random() * Math.PI * 2
-
     };
-
   });
-
 }
 
-function animate() {
+function animateSnow() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-  ctx.clearRect(
-    0,
-    0,
-    window.innerWidth,
-    window.innerHeight
-  );
-
-  flakes.forEach(f => {
-
-    f.pulse += 0.012;
-
+  for (const flake of flakes) {
+    flake.pulse += 0.012;
     const brightness =
-      f.opacity * (0.85 + Math.sin(f.pulse) * 0.15);
+      flake.opacity * (0.85 + Math.sin(flake.pulse) * 0.15);
 
     ctx.beginPath();
+    ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(220,230,245,${brightness})`;
+    ctx.shadowBlur = flake.glow;
+    ctx.shadowColor = "rgba(190,215,255,0.75)";
+    ctx.fill();
 
-    ctx.arc(
-      f.x,
-      f.y,
-      f.r,
-      0,
-      Math.PI * 2
-    );
+    flake.y += flake.speed;
+    flake.x += flake.drift;
 
-    deletingSpeed);  
-    }  
-  }  
-}  
-  
-typeMessage();  
-  
-  
-/* SHARED HELPERS */  
-  
-const random = (min, max) =>  
-  Math.random() * (max - min) + min;  
-  
-  
-/* RAIN */  
-  
-const canvas = document.getElementById("rain");  
-const ctx = canvas.getContext("2d");  
-const stormGlow = document.getElementById("stormGlow");  
-  
-let width = 0;  
-let height = 0;  
-let drops = [];  
-let wind = -0.8;  
-  
-let lastFrame = 0;  
-  
-function createDrop(initial = false) {  
-  const depth = Math.random();  
-  
-  return {  
-    x: random(-20, width + 20),  
-    y: initial ? random(-20, height) : random(-80, -10),  
-    length: random(9, 17) + depth * 17,  
-  
-    /* Slightly slower rain */  
-    speed: random(4, 7) + depth * 4,  
-  
-    thickness: 0.45 + depth * 0.85,  
-    opacity: 0.13 + depth * 0.3,  
-    drift: random(0.7, 1.6) + depth * 0.7  
-  };  
-}  
-  
-function resizeRain() {  
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);  
-  
-  width = window.innerWidth;  
-  height = window.innerHeight;  
-  
-  canvas.width = Math.floor(width * dpr);  
-  canvas.height = Math.floor(height * dpr);  
-  canvas.style.width = width + "px";  
-  canvas.style.height = height + "px";  
-  
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);  
-  
-  const count = Math.min(260, Math.max(110, Math.floor(width * height / 2600)));  
-  
-  drops = Array.from({ length: count }, () => createDrop(true));  
-}  
-  
-  
-/* REALISTIC LIGHTNING SYSTEM */  
-  
-let lightningBolts = [];  
-let lightningFlash = 0;  
-let nextLightning = 0;  
-let lightningActive = false;  
-  
-let flashSequence = [];  
-let flashIndex = 0;  
-let flashTimer = 0;  
-let flashWait = 0;  
-let currentFlashStrength = 0;  
-  
-/* Organic lightning branch */  
-  
-function createBolt(x, y, length, spread, depth = 0, direction = 1) {  
-  const points = [{ x, y }];  
-  
-  let currentX = x;  
-  let currentY = y;  
-  
-  const segments = Math.floor(random(13, 23));  
-  const segmentLength = length / segments;  
-  
-  let currentDirection = direction;  
-  
-  for (let i = 0; i < segments; i++) {  
-    currentDirection += random(-0.55, 0.55);  
-    currentDirection = Math.max(-1.1, Math.min(1.1, currentDirection));  
-  
-    currentX += currentDirection * spread * 0.18 + random(-spread * 0.22, spread * 0.22);  
-    currentY += segmentLength * random(0.75, 1.25);  
-  
-    points.push({ x: currentX, y: currentY });  
-  }  
-  
-  const branches = [];  
-  
-  if (depth < 3) {  
-    for (let i = 3; i < points.length - 2; i++) {  
-      if (Math.random() < (depth === 0 ? 0.16 : 0.09)) {  
-        const point = points[i];  
-        const branchDirection = Math.random() > 0.5 ? 1 : -1;  
-  
-        branches.push(  
-          createBolt(  
-            point.x,  
-            point.y,  
-            length * random(0.12, 0.32),  
-            spread * random(0.35, 0.7),  
-            depth + 1,  
-            branchDirection * random(0.5, 1.2)  
-          )  
-        );  
-      }  
-    }  
-  }  
-  
-  return { points, branches };  
-}  
-  
-  
-/* DRAW LIGHTNING */  
-  
-function drawBolt(bolt, alpha, main = false) {  
-  if (alpha <= 0) return;  
-  
-  ctx.beginPath();  
-  ctx.moveTo(bolt.points[0].x, bolt.points[0].y);  
-  
-  for (let i = 1; i < bolt.points.length; i++) {  
-    const point = bolt.points[i];  
-    ctx.lineTo(point.x, point.y);  
-  }  
-  
-  /* Soft atmospheric glow */  
-  
-  ctx.strokeStyle = `rgba(155,190,245,${alpha * 0.22})`;  
-  ctx.lineWidth = main ? 9 : 4;  
-  ctx.lineCap = "round";  
-  ctx.lineJoin = "round";  
-  ctx.shadowBlur = main ? 34 : 18;  
-  ctx.shadowColor = "rgba(145,185,255,0.9)";  
-  ctx.stroke();  
-  
-  /* Bright lightning core */  
-  
-  ctx.beginPath();  
-  ctx.moveTo(bolt.points[0].x, bolt.points[0].y);  
-  
-  for (let i = 1; i < bolt.points.length; i++) {  
-    ctx.lineTo(bolt.points[i].x, bolt.points[i].y);  
-  }  
-  
-  ctx.strokeStyle = `rgba(235,243,255,${alpha})`;  
-  ctx.lineWidth = main ? 1.8 : 0.75;  
-  ctx.shadowBlur = main ? 15 : 8;  
-  ctx.shadowColor = "rgba(210,230,255,1)";  
-  ctx.stroke();  
-  
-  bolt.branches.forEach(branch => {  
-    drawBolt(branch, alpha * 0.55, false);  
-  });  
-}  
-  
-  
-/* RANDOM FLASH SEQUENCE */  
-  
-function createFlashSequence() {  
-  const flashes = [];  
-  
-  const count = Math.random() > 0.15 ? 3 : 2;  
-  
-  for (let i = 0; i < count; i++) {  
-    flashes.push({  
-      strength: random(0.1, 0.23) * (i === 0 ? 1 : random(0.45, 0.85)),  
-      duration: random(35, 85),  
-      gap: i === 0 ? 0 : random(55, 145)  
-    });  
-  }  
-  
-  return flashes;  
-}  
-  
-  
-/* START STORM EVENT */  
-  
-function startLightning() {  
-  lightningActive = true;  
-  
-  lightningBolts = [];  
-  
-  const distant = Math.random() > 0.72;  
-  
-  if (!distant) {  
-    const x = random(width * 0.12, width * 0.88);  
-  
-    lightningBolts.push(  
-      createBolt(  
-        x,  
-        random(-30, 15),  
-        height * random(0.48, 0.95),  
-        random(35, 85)  
-      )  
-    );  
-  
-    /* Occasional secondary bolt */  
-  
-    if (Math.random() > 0.7) {  
-      lightningBolts.push(  
-        createBolt(  
-          random(width * 0.1, width * 0.9),  
-          random(-20, 10),  
-          height * random(0.2, 0.48),  
-          random(25, 55)  
-        )  
-      );  
-    }  
-  } else {  
-    /* Distant lightning: sky illuminates without a visible bolt */  
-    lightningBolts = [];  
-  }  
-  
-  flashSequence = createFlashSequence();  
-  flashIndex = 0;  
-  flashTimer = 0;  
-  flashWait = 0;  
-  currentFlashStrength = 0;  
-}  
-  
-  
-/* UPDATE STORM */  
-  
-function updateLightning(delta) {  
-  const now = Date.now();  
-  
-  if (!lightningActive && now >= nextLightning) {  
-    startLightning();  
-  }  
-  
-  if (lightningActive) {  
-    if (flashIndex < flashSequence.length) {  
-      const flash = flashSequence[flashIndex];  
-  
-      if (flashWait > 0) {  
-        flashWait -= delta;  
-        currentFlashStrength = 0;  
-      } else {  
-        flashTimer += delta;  
-  
-        if (flashTimer <= flash.duration) {  
-          const progress = flashTimer / flash.duration;  
-  
-          /* Fast attack, softer fade */  
-  
-          const fade = progress < 0.18  
-            ? progress / 0.18  
-            : 1 - ((progress - 0.18) / 0.82);  
-  
-          currentFlashStrength = Math.max(0, fade * flash.strength);  
-        } else {  
-          currentFlashStrength = 0;  
-          flashTimer = 0;  
-          flashWait = flash.gap;  
-          flashIndex++;  
-        }  
-      }  
-    } else {  
-      currentFlashStrength = 0;  
-      lightningActive = false;  
-      lightningBolts = [];  
-  
-      nextLightning = now + random(2500, 10000);  
-    }  
-  }  
-  
-  lightningFlash = currentFlashStrength;  
-  
-  stormGlow.style.opacity = lightningFlash;  
-}  
-  
-  
-/* MAGIC PARTICLES */  
-  
-const magicCanvas = document.getElementById("magicParticles");  
-const magicCtx = magicCanvas.getContext("2d");  
-  
-let particles = [];  
-  
-function createParticle(initial = false) {  
-  return {  
-    x: random(0, width),  
-    y: initial ? random(0, height) : height + random(5, 40),  
-    radius: random(0.5, 1.5),  
-    speedY: random(0.12, 0.42),  
-    speedX: random(-0.16, 0.16),  
-    opacity: random(0.15, 0.65),  
-    phase: random(0, Math.PI * 2),  
-    twinkleSpeed: random(0.008, 0.025)  
-  };  
-}  
-  
-function resizeMagic() {  
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);  
-  
-  magicCanvas.width = Math.floor(width * dpr);  
-  magicCanvas.height = Math.floor(height * dpr);  
-  magicCanvas.style.width = width + "px";  
-  magicCanvas.style.height = height + "px";  
-  
-  magicCtx.setTransform(dpr, 0, 0, dpr, 0, 0);  
-  
-  const count = Math.min(42, Math.max(18, Math.floor(width * height / 24000)));  
-  
-  particles = Array.from({ length: count }, () => createParticle(true));  
-}  
-  
-function drawMagicParticles(delta) {  
-  magicCtx.clearRect(0, 0, width, height);  
-  
-  const frameScale = delta / 16.67;  
-  
-  particles.forEach(particle => {  
-    particle.phase += particle.twinkleSpeed * frameScale;  
-    particle.x += particle.speedX * frameScale;  
-    particle.y -= particle.speedY * frameScale;  
-  
-    const twinkle = 0.35 + Math.sin(particle.phase) * 0.35;  
-    const alpha = Math.max(0, particle.opacity * twinkle);  
-  
-    magicCtx.beginPath();  
-    magicCtx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);  
-  
-    magicCtx.fillStyle = `rgba(205,220,245,${alpha})`;  
-    magicCtx.shadowBlur = 9;  
-    magicCtx.shadowColor = "rgba(175,200,235,0.65)";  
-    magicCtx.fill();  
-  
-    if (particle.radius > 1.1) {  
-      magicCtx.beginPath();  
-      magicCtx.arc(particle.x, particle.y, particle.radius * 2.8, 0, Math.PI * 2);  
-      magicCtx.fillStyle = `rgba(180,200,230,${alpha * 0.12})`;  
-      magicCtx.fill();  
-    }  
-  
-    if (  
-      particle.y < -20 ||  
-      particle.x < -20 ||  
-      particle.x > width + 20  
-    ) {  
-      Object.assign(particle, createParticle());  
-      particle.y = height + random(5, 40);  
-    }  
-  });  
-  
-  magicCtx.shadowBlur = 0;  
-}  
-  
-  
-/* DRAW RAIN + LIGHTNING */  
-  
-function drawRain(timestamp = 0) {  
-  const delta = lastFrame  
-    ? Math.min(timestamp - lastFrame, 40)  
-    : 16.67;  
-  
-  lastFrame = timestamp;  
-  
-  ctx.clearRect(0, 0, width, height);  
-  
-  wind += random(-0.006, 0.006);  
-  wind = Math.max(-1.5, Math.min(-0.35, wind));  
-  
-  drops.forEach(drop => {  
-    const dx = wind * drop.drift;  
-  
-    ctx.beginPath();  
-    ctx.moveTo(drop.x, drop.y);  
-    ctx.lineTo(drop.x + dx * 1.7, drop.y + drop.length);  
-  
-    ctx.strokeStyle = `rgba(195,215,238,${drop.opacity})`;  
-    ctx.lineWidth = drop.thickness;  
-    ctx.lineCap = "round";  
-    ctx.stroke();  
-  
-    drop.x += dx * (delta / 16.67);  
-    drop.y += drop.speed * (delta / 16.67);  
-  
-    if (  
-      drop.y > height + drop.length ||  
-      drop.x < -40 ||  
-      drop.x > width + 40  
-    ) {  
-      Object.assign(drop, createDrop());  
-    }  
-  });  
-  
-  drawMagicParticles(delta);  
-  
-  updateLightning(delta);  
-  
-  if (lightningActive && lightningBolts.length && lightningFlash > 0.015) {  
-    ctx.save();  
-  
-    lightningBolts.forEach((bolt, index) => {  
-      drawBolt(  
-        bolt,  
-        Math.min(1, lightningFlash * (index === 0 ? 5 : 3)),  
-        index === 0  
-      );  
-    });  
-  
-    ctx.restore();  
-  }  
-  
-  requestAnimationFrame(drawRain);  
-}  
-  
-  
-/* INITIALIZE */  
-  
-function initializeEffects() {  
-  resizeRain();  
-  resizeMagic();  
-  
-  nextLightning = Date.now() + random(5000, 11000);  
-  
-  drawRain();  
-}  
-  
-window.addEventListener("resize", () => {  
-  resizeRain();  
-  resizeMagic();  
-});  
-  
-initializeEffects();  
-  
+    if (flake.y > window.innerHeight + 5) {
+      flake.y = -5;
+      flake.x = Math.random() * window.innerWidth;
+    }
+
+    if (flake.x < -5) flake.x = window.innerWidth + 5;
+    if (flake.x > window.innerWidth + 5) flake.x = -5;
+  }
+
+  ctx.shadowBlur = 0;
+  requestAnimationFrame(animateSnow);
+}
+
+resizeSnow();
+createFlakes();
+animateSnow();
+
+window.addEventListener("resize", () => {
+  resizeSnow();
+  createFlakes();
+});
 </script>  </body>  
 </html>  
