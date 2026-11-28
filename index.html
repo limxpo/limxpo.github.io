@@ -1,430 +1,1242 @@
-<!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>ᕙ⁠(⁠⇀⁠‸⁠↼⁠‶⁠)⁠ᕗ</title>  <link rel="preconnect" href="https://fonts.googleapis.com">  
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">  <style>  
-* { box-sizing: border-box; }  
-  
-:root {  
-  --text: #d5d9e1;  
-  --muted: #858d9b;  
-  --border: rgba(190,205,225,0.09);  
-}  
-  
-html {  
-  min-height: 100%;  
-  background: #000;  
-  scroll-behavior: smooth;  
-}  
-  
-body {  
-  margin: 0;  
-  min-height: 100vh;  
-  color: var(--text);  
-  font-family: 'Manrope', sans-serif;  
-  overflow-x: hidden;  
-  background: #000;  
-}  
-  
-/* DARK ATMOSPHERE */  
-  
-body::before {  
-  content: "";  
-  position: fixed;  
-  inset: 0;  
-  pointer-events: none;  
-  z-index: 1;  
-  background:  
-    radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0.75) 120%),  
-    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.35));  
-}  
-  
-/* MOONLIGHT */  
-  
-#moonlight {  
-  position: fixed;  
-  inset: 0;  
-  z-index: 1;  
-  pointer-events: none;  
-  background:  
-    radial-gradient(ellipse at 50% -15%,  
-      rgba(150,165,195,0.105) 0%,  
-      rgba(95,110,145,0.035) 30%,  
-      transparent 62%);  
-  opacity: 0.8;  
-}  
-  
-/* FOG */  
-  
-#fog {  
-  position: fixed;  
-  inset: -25%;  
-  z-index: 2;  
-  pointer-events: none;  
-  overflow: hidden;  
-  opacity: 0.24;  
-  background:  
-    radial-gradient(ellipse at 20% 55%, rgba(150,160,180,0.14) 0%, transparent 42%),  
-    radial-gradient(ellipse at 75% 35%, rgba(115,130,155,0.12) 0%, transparent 38%),  
-    radial-gradient(ellipse at 50% 85%, rgba(130,140,160,0.10) 0%, transparent 45%);  
-  filter: blur(55px);  
-  animation: fogDrift 32s ease-in-out infinite alternate;  
-}  
-  
-@keyframes fogDrift {  
-  0% { transform: translate3d(-4%, 2%, 0) scale(1); }  
-  50% { transform: translate3d(3%, -2%, 0) scale(1.08); }  
-  100% { transform: translate3d(5%, 3%, 0) scale(1.03); }  
-}  
-  
-/* LIGHTNING ATMOSPHERE */  
-  
-#stormGlow {  
-  position: fixed;  
-  inset: 0;  
-  z-index: 3;  
-  pointer-events: none;  
-  opacity: 0;  
-  background:  
-    radial-gradient(ellipse at 50% 25%,  
-      rgba(205,220,255,0.13),  
-      transparent 75%),  
-    rgba(180,205,245,0.08);  
-  transition: opacity 0.035s linear;  
-}  
-  
-/* FILM GRAIN */  
-  
-#filmGrain {  
-  position: fixed;  
-  inset: -50%;  
-  width: 200%;  
-  height: 200%;  
-  pointer-events: none;  
-  z-index: 2;  
-  opacity: 0.045;  
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");  
-  animation: grainMove .3s steps(2) infinite;  
-}  
-  
-@keyframes grainMove {  
-  0% { transform: translate(0,0); }  
-  25% { transform: translate(-1%,1%); }  
-  50% { transform: translate(1%,-1%); }  
-  75% { transform: translate(-1%,-1%); }  
-  100% { transform: translate(1%,1%); }  
-}  
-  
-/* MAGIC PARTICLES */  
-  
-#magicParticles {  
-  position: fixed;  
-  inset: 0;  
-  width: 100%;  
-  height: 100%;  
-  z-index: 3;  
-  pointer-events: none;  
-}  
-  
-/* MAIN CONTENT */  
-  
-.page {  
-  position: relative;  
-  z-index: 4;  
-}  
-  
-/* HEADER */  
-  
-header {  
-  max-width: 1100px;  
-  margin: auto;  
-  padding: 27px 35px;  
-  display: flex;  
-  justify-content: center;  
-  align-items: center;  
-  border-bottom: 1px solid var(--border);  
-}  
-  
-.logo {  
-  color: #dfe4ec;  
-  font-size: 17px;  
-  font-weight: 500;  
-  letter-spacing: 9px;  
-  padding-left: 9px;  
-}  
-  
-/* VIDEO AREA */  
-  
-main {  
-  max-width: 850px;  
-  margin: auto;  
-  padding: 75px 30px 20px;  
-}  
-  
-.hero {  
-  display: block;  
-  width: 100%;  
-}  
-  
-.video-section {  
-  width: 100%;  
-  animation: fadeIn 1.8s ease both;  
-}  
-  
-.video-container {  
-  position: relative;  
-  width: 100%;  
-  overflow: hidden;  
-  background: #000;  
-  border: 1px solid rgba(190,210,235,0.12);  
-  box-shadow:  
-    0 25px 85px rgba(0,0,0,0.8),  
-    0 0 45px rgba(100,135,175,0.06);  
-}  
-  
-video {  
-  display: block;  
-  width: 100%;  
-  height: auto;  
-  background: #000;  
-}  
-  
-/* PLAY BUTTON */  
-  
-.play-overlay {  
-  position: absolute;  
-  inset: 0;  
-  display: flex;  
-  justify-content: center;  
-  align-items: center;  
-  background: rgba(0,0,0,0.2);  
-  transition: opacity .4s ease, visibility .4s ease;  
-}  
-  
-.play-overlay.hidden {  
-  opacity: 0;  
-  visibility: hidden;  
-  pointer-events: none;  
-}  
-  
-.play-button {  
-  width: 60px;  
-  height: 60px;  
-  display: flex;  
-  justify-content: center;  
-  align-items: center;  
-  padding-left: 4px;  
-  border: 1px solid rgba(220,230,245,0.5);  
-  border-radius: 50%;  
-  background: rgba(3,8,15,0.55);  
-  color: #e5eaf2;  
-  font-size: 19px;  
-  cursor: pointer;  
-  backdrop-filter: blur(8px);  
-  transition: .3s ease;  
-}  
-  
-.play-button:hover {  
-  background: rgba(160,185,215,0.14);  
-  transform: scale(1.06);  
-}  
-  
-.play-button:active {  
-  transform: scale(.94);  
-}  
-  
-/* THOUGHTS */  
-  
-.thoughts {  
-  max-width: 760px;  
-  margin: 65px auto 0;  
-  padding: 30px 25px;  
-  border-top: 1px solid var(--border);  
-  text-align: center;  
-  animation: fadeIn 1.5s ease both;  
-  animation-delay: .6s;  
-}  
-  
-.typing-text {  
-  min-height: 48px;  
-  font-family: 'Cormorant Garamond', serif;  
-  font-size: clamp(23px, 3vw, 31px);  
-  font-style: italic;  
-  font-weight: 400;  
-  line-height: 1.5;  
-  color: #c0c9d6;  
-  text-shadow: 0 0 25px rgba(155,185,220,0.12);  
-  overflow-wrap: anywhere;  
-}  
-  
-.typing-text::after {  
-  content: "|";  
-  margin-left: 4px;  
-  color: #9baec5;  
-  animation: blink 1s infinite;  
-}  
-  
-@keyframes blink {  
-  50% { opacity: 0; }  
-}  
-  
-/* ANIMATION */  
-  
-@keyframes fadeIn {  
-  from { opacity: 0; transform: translateY(15px); }  
-  to { opacity: 1; transform: translateY(0); }  
-}  
-  
-/* RAIN CANVAS */  
-  
-#rain {  
-  position: fixed;  
-  inset: 0;  
-  width: 100%;  
-  height: 100%;  
-  display: block;  
-  pointer-events: none;  
-  z-index: 5;  
-  opacity: 1;  
-}  
-  
-/* MOBILE */  
-  
-@media (max-width: 700px) {  
-  header { padding: 23px 20px; }  
-  main { padding: 65px 20px 20px; }  
-  
-  .play-button {  
-    width: 53px;  
-    height: 53px;  
-  }  
-  
-  .thoughts {  
-    margin: 45px 20px 0;  
-    padding: 25px 5px;  
-  }  
-  
-  .typing-text { font-size: 25px; }  
-  
-  #fog {  
-    opacity: 0.19;  
-    filter: blur(38px);  
-  }  
-}  
-  
-@media (prefers-reduced-motion: reduce) {  
-  #fog, #filmGrain {  
-    animation-duration: 60s;  
-  }  
-}  
-</style>  </head>  <body>  <div id="moonlight"></div>  
-<div id="fog"></div>  
-<div id="filmGrain"></div>  
-<div id="stormGlow"></div>  <div class="page">    <header>  
-    <div class="logo">ᕙ⁠(⁠⇀⁠‸⁠↼⁠‶⁠)⁠ᕗ</div>  
-  </header>    <main>  
-    <section class="hero">  
-      <div class="video-section">  
-        <div class="video-container">  <video id="player" loop playsinline preload="auto">  
-        <source src="lv_0_20261119012336.mp4" type="video/mp4">  
-      </video>  
 
-      <div class="play-overlay" id="playOverlay">  
-        <button class="play-button" id="playButton" aria-label="Play video">▶</button>  
-      </div>  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    </div>  
-  </div>  
+<title>LIMBO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --text: #dedee3;
+  --muted: #777984;
+  --border: rgba(255,255,255,0.09);
+  --cold: #c6d2e4;
+}
+
+html {
+  background: #050506;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 38%, #111218 0%, #08090c 45%, #030304 100%);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+/* =================================
+   LIMBO - FADING MEMORY INTRO
+================================= */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #030406;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 1.4s ease,
+    visibility 1.4s ease;
+}
+
+#intro.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Atmospheric light */
+
+.intro-atmosphere {
+  position: absolute;
+  width: 70vw;
+  height: 70vw;
+  max-width: 650px;
+  max-height: 650px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(145,175,205,0.10),
+    rgba(70,95,125,0.035) 38%,
+    transparent 70%
+  );
+
+  filter: blur(35px);
+  animation: atmospherePulse 5s ease-in-out infinite alternate;
+}
+
+/* Particles */
+
+.intro-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.intro-particle {
+  position: absolute;
+  bottom: -12px;
+  left: var(--x);
+
+  width: var(--size);
+  height: var(--size);
+
+  border-radius: 50%;
+  background: rgba(220,235,255,0.8);
+
+  box-shadow:
+    0 0 8px rgba(180,215,255,0.5),
+    0 0 16px rgba(180,215,255,0.15);
+
+  opacity: 0;
+
+  animation:
+    particleFloat
+    var(--duration)
+    linear
+    var(--delay)
+    infinite;
+}
+
+/* Intro content */
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* Main title */
+
+.intro-title {
+  position: relative;
+  margin: 0;
+
+  color: #f2f2f4;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(58px, 12vw, 105px);
+  font-weight: 400;
+
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+
+  text-shadow:
+    0 0 25px rgba(210,220,255,0.12),
+    0 0 65px rgba(180,205,245,0.08);
+
+  opacity: 0;
+  filter: blur(18px);
+  transform: translateY(12px);
+
+  animation:
+    memoryReveal 2s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+/* Light passing through LIMBO */
+
+.intro-title::after {
+  content: "LIMBO";
+  position: absolute;
+  inset: 0;
+
+  color: transparent;
+
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255,255,255,0.8) 50%,
+    transparent 65%
+  );
+
+  background-size: 220% 100%;
+  background-position: 120% 0;
+  background-repeat: no-repeat;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  animation: lightSweep 1.5s ease 1.2s forwards;
+}
+
+/* Horizontal line */
+
+.intro-line {
+  width: 0;
+  height: 1px;
+
+  margin: 19px auto 17px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(205,225,245,0.75),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(180,210,255,0.3);
+
+  animation: lineReveal 1.2s ease 1.8s forwards;
+}
+
+/* Subtitle */
+
+.intro-subtitle {
+  margin: 0;
+
+  color: rgba(220,230,240,0.65);
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+
+  letter-spacing: 0.38em;
+  padding-left: 0.38em;
+
+  opacity: 0;
+  transform: translateY(7px);
+
+  animation: subtitleReveal 1.2s ease 2.1s forwards;
+}
+
+/* Intro animations */
+
+@keyframes memoryReveal {
+  0% {
+    opacity: 0;
+    filter: blur(18px);
+    transform: translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes lightSweep {
+  0% {
+    background-position: 120% 0;
+  }
+
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes lineReveal {
+  to {
+    width: 125px;
+  }
+}
+
+@keyframes subtitleReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes atmospherePulse {
+  from {
+    transform: scale(.85);
+    opacity: .55;
+  }
+
+  to {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translate3d(0,0,0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: .55;
+  }
+
+  80% {
+    opacity: .35;
+  }
+
+  100% {
+    transform: translate3d(35px,-110vh,0);
+    opacity: 0;
+  }
+}
+
+/* =================================
+   FILM GRAIN
+================================= */
+
+#filmGrain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 998;
+  opacity: 0.065;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+
+  animation: grainMove .22s steps(2) infinite;
+}
+
+@keyframes grainMove {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(-2%,2%); }
+  50% { transform: translate(2%,-1%); }
+  75% { transform: translate(-1%,-2%); }
+  100% { transform: translate(2%,1%); }
+}
+
+/* =================================
+   VIGNETTE
+================================= */
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 997;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(0,0,0,0.25) 75%,
+      rgba(0,0,0,0.72) 130%
+    );
+}
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 28px 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid var(--border);
+
+  animation: fadeIn 1.5s ease both;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 7px;
+  color: #e3e3e8;
+}
+
+.header-note {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #646672;
+}
+
+/* =================================
+   MAIN LAYOUT
+================================= */
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 90px 35px 35px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: 65px;
+  align-items: center;
+}
+
+/* LEFT TEXT */
+
+.hero-copy {
+  animation: fadeIn 1.5s ease both;
+  animation-delay: .3s;
+}
+
+h1 {
+  margin: 0;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(43px, 6vw, 70px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -1px;
+
+  color: #dedee3;
+}
+
+h1 span {
+  display: block;
+  color: #777c89;
+  font-style: italic;
+  margin-top: 7px;
+}
+
+.hero-description {
+  margin-top: 30px;
+  max-width: 270px;
+
+  font-size: 11px;
+  line-height: 2.2;
+  letter-spacing: .5px;
+
+  color: #737580;
+}
+
+.hero-index {
+  margin-top: 55px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: #656874;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.hero-index::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: #555a68;
+}
+
+/* =================================
+   VIDEO
+================================= */
+
+.video-section {
+  animation: fadeIn 1.7s ease both;
+  animation-delay: .6s;
+}
+
+.video-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 13px;
+
+  color: #666a76;
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+
+  background: #08090c;
+  border: 1px solid rgba(220,225,240,0.11);
+  overflow: hidden;
+
+  box-shadow:
+    0 25px 70px rgba(0,0,0,0.65),
+    0 0 30px rgba(180,200,255,0.025);
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #08090c;
+}
+
+/* PLAY BUTTON */
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0,0,0,0.15);
+
+  transition: opacity .4s ease, visibility .4s ease;
+}
+
+.play-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.play-button {
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 0 0 0 4px;
+
+  border: 1px solid rgba(220,230,255,0.55);
+  border-radius: 50%;
+
+  background: rgba(0,0,0,0.4);
+  color: #e5e8ef;
+
+  font-size: 20px;
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+  transition: .35s ease;
+}
+
+.play-button:hover {
+  background: rgba(200,215,245,0.12);
+  border-color: #dce5f5;
+  transform: scale(1.06);
+}
+
+.play-button:active {
+  transform: scale(.94);
+}
+
+/* VIDEO CAPTION */
+
+.video-caption {
+  margin-top: 15px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: #656975;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* =================================
+   THOUGHTS SECTION
+================================= */
+
+.thoughts {
+  max-width: 1100px;
+  margin: 35px auto 0;
+  padding: 30px 35px;
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 35px;
+  align-items: start;
+
+  animation: fadeIn 1.5s ease both;
+  animation-delay: 1s;
+}
+
+.thoughts-label {
+  color: #676b77;
+  font-size: 9px;
+  letter-spacing: 3px;
+  line-height: 2;
+}
+
+.thoughts-content {
+  min-width: 0;
+}
+
+.typing-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 3vw, 31px);
+  font-style: italic;
+  font-weight: 400;
+
+  color: #c6c8d0;
+  line-height: 1.6;
+  min-height: 52px;
+
+  text-shadow: 0 0 18px rgba(180,195,230,0.08);
+  overflow-wrap: anywhere;
+}
+
+.typing-text::after {
+  content: "|";
+  margin-left: 4px;
+  color: #9ba8bd;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.thoughts-signature {
+  margin-top: 18px;
+  color: #626673;
+  font-size: 8px;
+  letter-spacing: 4px;
+}
+
+/* =================================
+   BOTTOM
+================================= */
+
+.bottom-note {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 35px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: #4e515b;
+  font-size: 8px;
+  letter-spacing: 3px;
+
+  animation: fadeIn 1.5s ease both;
+  animation-delay: 1.2s;
+}
+
+/* =================================
+   SNOW
+================================= */
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* =================================
+   GENERAL ANIMATION
+================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 700px) {
+
+  header {
+    padding: 17px 20px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .header-note {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  main {
+    padding: 25px 20px 10px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(36px, 10vw, 46px);
+    line-height: 1;
+  }
+
+  .hero-description {
+    margin: 14px auto 0;
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .hero-index {
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  .video-label {
+    font-size: 7px;
+    margin-bottom: 8px;
+  }
+
+  .video-container {
+    max-height: 28vh;
+  }
+
+  video {
+    width: 100%;
+    max-height: 28vh;
+    object-fit: contain;
+  }
+
+  .play-button {
+    width: 50px;
+    height: 50px;
+  }
+
+  .video-caption {
+    margin-top: 9px;
+    font-size: 7px;
+  }
+
+  /* THOUGHTS */
+
+  .thoughts {
+    margin: 18px 20px 0;
+    padding: 17px 0;
+
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .thoughts-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .typing-text {
+    font-size: clamp(21px, 6vw, 25px);
+    line-height: 1.35;
+    min-height: 58px;
+  }
+
+  .thoughts-signature {
+    margin-top: 10px;
+  }
+
+  .bottom-note {
+    padding: 20px;
+    font-size: 6px;
+    letter-spacing: 1px;
+    gap: 12px;
+  }
+
+  /* INTRO MOBILE */
+
+  .intro-title {
+    font-size: 60px;
+    letter-spacing: .2em;
+    padding-left: .2em;
+  }
+
+  .intro-subtitle {
+    font-size: 8px;
+    letter-spacing: .25em;
+    padding-left: .25em;
+  }
+}
+
+@media (max-width: 360px) {
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .header-note {
+    font-size: 6px;
+  }
+
+  .typing-text {
+    font-size: 21px;
+  }
+
+  .bottom-note {
+    letter-spacing: 0;
+  }
+
+  .intro-title {
+    font-size: 52px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #filmGrain {
+    animation: none;
+  }
+
+  #intro *,
+  #intro {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     FADING MEMORY INTRO
+================================= -->
+
+<div id="intro">
+
+  <div class="intro-atmosphere"></div>
+
+  <div class="intro-particles" id="introParticles"></div>
+
+  <div class="intro-content">
+
+    <h1 class="intro-title">LIMBO</h1>
+
+    <div class="intro-line"></div>
+
+    <p class="intro-subtitle">
+      A PLACE BETWEEN FEELINGS
+    </p>
+
+  </div>
+
+</div>
+
+<div id="filmGrain"></div>
+<div class="vignette"></div>
+
+<!-- HEADER -->
+
+<header>
+  <div class="logo">LIMBO</div>
+  <div class="header-note">A PLACE BETWEEN FEELINGS</div>
+</header>
+
+<!-- MAIN -->
+
+<main>
+
+  <section class="hero">
+
+    <div class="hero-copy">
+
+      <h1>
+        Somewhere
+        <span>between</span>
+        feeling and
+        <span>forgetting.</span>
+      </h1>
+
+      <p class="hero-description">
+        Some feelings never really leave.
+        They just become quieter with time.
+      </p>
+
+      <div class="hero-index">
+        A MOMENT THAT STAYED
+      </div>
+
+    </div>
+
+    <!-- VIDEO -->
+
+    <div class="video-section">
+
+      <div class="video-label">
+        <span>MEMORY / 001</span>
+        <span>PLAYBACK</span>
+      </div>
+
+      <div class="video-container">
+
+        <video
+          id="player"
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source
+            src="snaptik.vn_7616757629498494241.mp4"
+            type="video/mp4"
+          >
+        </video>
+
+        <div class="play-overlay" id="playOverlay">
+
+          <button
+            class="play-button"
+            id="playButton"
+            aria-label="Play video"
+          >▶</button>
+
+        </div>
+
+      </div>
+
+      <div class="video-caption">
+        <span>AN UNFINISHED MEMORY</span>
+        <span>01 / 01</span>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- THOUGHTS -->
+
+<section class="thoughts">
+
+  <div class="thoughts-label">
+    THOUGHTS<br>
+    THAT REMAIN
+  </div>
+
+  <div class="thoughts-content">
+
+    <div class="typing-text" id="typingText"></div>
+
+    <div class="thoughts-signature">
+      — LIMBO
+    </div>
+
+  </div>
+
 </section>
 
-  </main>    <section class="thoughts">  
-    <div class="typing-text" id="typingText"></div>  
-  </section>  </div>  <canvas id="magicParticles"></canvas>
-<canvas id="rain"></canvas>
+<!-- BOTTOM -->
 
-<script>  
-  
-/* VIDEO */  
-  
-const player = document.getElementById("player");  
-const playButton = document.getElementById("playButton");  
-const playOverlay = document.getElementById("playOverlay");  
-  
-player.muted = false;  
-player.volume = 1;  
-player.controls = false;  
-  
-function updatePlayButton() {  
-  if (player.paused || player.ended) {  
-    playOverlay.classList.remove("hidden");  
-    playButton.textContent = "▶";  
-  } else {  
-    playOverlay.classList.add("hidden");  
-    playButton.textContent = "Ⅱ";  
-  }  
-}  
-  
-playButton.addEventListener("click", () => {  
-  if (player.paused) {  
-    player.muted = false;  
-    player.play().catch(error => {  
-      console.log("Video playback failed:", error);  
-      playOverlay.classList.remove("hidden");  
-    });  
-  } else {  
-    player.pause();  
-  }  
-});  
-  
-player.addEventListener("play", updatePlayButton);  
-player.addEventListener("pause", updatePlayButton);  
-player.addEventListener("ended", updatePlayButton);  
-  
-  
-/* TYPEWRITER */  
-  
-const typingText = document.getElementById("typingText");  
-  
-const messages = [  
-  "I saw the way you looked at them… and understood my place.",  
-  "You chose them. I chose silence.",  
-  "I waited for a door that never opened.",  
-  "goodbye.",  
-];  
-  
-let messageIndex = 0;  
-let charIndex = 0;  
-let deleting = false;  
-  
-const typingSpeed = 120;  
-const deletingSpeed = 45;  
-const pauseAfterTyping = 2800;  
-const pauseAfterDeleting = 700;  
-  
-function typeMessage() {  
-  const currentMessage = messages[messageIndex];  
-  
-  if (!deleting) {  
-    typingText.textContent = currentMessage.substring(0, charIndex + 1);  
-    charIndex++;  
-  
-    if (charIndex === currentMessage.length) {  
-      deleting = true;  
-      setTimeout(typeMessage, pauseAfterTyping);  
-    } else {  
-      setTimeout(typeMessage, typingSpeed);  
-    }  
-  } else {  
-    typingText.textContent = currentMessage.substring(0, charIndex - 1);  
-    charIndex--;  
-  
-    if (charIndex === 0) {  
-      deleting = false;  
-      messageIndex = (messageIndex + 1) % messages.length;  
-      setTimeout(typeMessage, pauseAfterDeleting);  
-    } else {  
-      setTimeout(typeMessage, deletingSpeed);  
+<div class="bottom-note">
+  <span>NOT EVERYTHING NEEDS TO BE SAID.</span>
+  <span>LIMBO WAS HERE</span>
+</div>
+
+<!-- SNOW -->
+
+<canvas id="snow"></canvas>
+
+<script>
+
+/* =================================
+   FADING MEMORY INTRO
+================================= */
+
+const intro = document.getElementById("intro");
+const introParticles = document.getElementById("introParticles");
+
+// Create floating light particles
+
+for (let i = 0; i < 35; i++) {
+
+  const particle = document.createElement("span");
+
+  particle.className = "intro-particle";
+
+  particle.style.setProperty(
+    "--x",
+    Math.random() * 100 + "%"
+  );
+
+  particle.style.setProperty(
+    "--size",
+    (1 + Math.random() * 2) + "px"
+  );
+
+  particle.style.setProperty(
+    "--duration",
+    (8 + Math.random() * 9) + "s"
+  );
+
+  particle.style.setProperty(
+    "--delay",
+    (-Math.random() * 12) + "s"
+  );
+
+  introParticles.appendChild(particle);
+}
+
+// Hide intro after the animation
+
+window.addEventListener("load", () => {
+
+  setTimeout(() => {
+
+    intro.classList.add("hide");
+
+    setTimeout(() => {
+      intro.remove();
+    }, 1500);
+
+  }, 4200);
+
+});
+
+/* =================================
+   VIDEO
+================================= */
+
+const player = document.getElementById("player");
+const playButton = document.getElementById("playButton");
+const playOverlay = document.getElementById("playOverlay");
+
+player.muted = false;
+player.volume = 1;
+player.controls = false;
+
+function updatePlayButton() {
+
+  if (player.paused || player.ended) {
+
+    playOverlay.classList.remove("hidden");
+    playButton.textContent = "▶";
+
+  } else {
+
+    playOverlay.classList.add("hidden");
+    playButton.textContent = "Ⅱ";
+
+  }
+
+}
+
+playButton.addEventListener("click", () => {
+
+  if (player.paused) {
+
+    player.muted = false;
+
+    player.play().catch(error => {
+
+      console.log("Video playback failed:", error);
+
+      playOverlay.classList.remove("hidden");
+
+    });
+
+  } else {
+
+    player.pause();
+
+  }
+
+});
+
+player.addEventListener("play", updatePlayButton);
+player.addEventListener("pause", updatePlayButton);
+player.addEventListener("ended", updatePlayButton);
+
+/* =================================
+   TYPEWRITER
+================================= */
+
+const typingText = document.getElementById("typingText");
+
+const messages = [
+
+  "Sometimes Limbo wants you to know how much he misses you.",
+  "Limbo never leaves you.",
+  "Limbo loves you deeply.",
+  "Limbo wants to be with you forever.",
+  "Limbo wants you to love him forever."
+
+];
+
+let messageIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+const typingSpeed = 115;
+const deletingSpeed = 45;
+const pauseAfterTyping = 2500;
+const pauseAfterDeleting = 650;
+
+function typeMessage() {
+
+  const currentMessage = messages[messageIndex];
+
+  if (!deleting) {
+
+    typingText.textContent =
+      currentMessage.substring(0, charIndex + 1);
+
+    charIndex++;
+
+    if (charIndex === currentMessage.length) {
+
+      deleting = true;
+
+      setTimeout(typeMessage, pauseAfterTyping);
+
+    } else {
+
+      setTimeout(typeMessage, typingSpeed);
+
+    }
+
+  } else {
+
+    typingText.textContent =
+      currentMessage.substring(0, charIndex - 1);
+
+    charIndex--;
+
+    if (charIndex === 0) {
+
+      deleting = false;
+
+      messageIndex =
+        (messageIndex + 1) % messages.length;
+
+      setTimeout(typeMessage, pauseAfterDeleting);
+
+    } else {
+
+      setTimeout(typeMessage, deletingSpeed);
+
+    }
+
+  }
+
+}
+
+window.addEventListener("load", () => {
+
+  setTimeout(typeMessage, 2800);
+
+});
+
+/* =================================
+   ETHEREAL SNOW
+================================= */
+
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let flakes = [];
+
+function resize() {
+
+  const dpr = Math.min(
+    window.devicePixelRatio || 1,
+    2
+  );
+
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+
+  canvas.style.width = window.innerWidth + "px";
+  canvas.style.height = window.innerHeight + "px";
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+}
+
+function createFlakes() {
+
+  flakes = Array.from({ length: 42 }, () => {
+
+    const depth = Math.random();
+
+    return {
+
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+
+      r: 0.5 + depth * 1.4,
+
+      speed: 0.2 + depth * 0.45,
+
+      drift: Math.random() * 0.3 - 0.15,
+
+      glow: 3 + depth * 5,
+
+      opacity: 0.25 + depth * 0.35,
+
+      pulse: Math.random() * Math.PI * 2
+
+    };
+
+  });
+
+}
+
+function animate() {
+
+  ctx.clearRect(
+    0,
+    0,
+    window.innerWidth,
+    window.innerHeight
+  );
+
+  flakes.forEach(f => {
+
+    f.pulse += 0.012;
+
+    const brightness =
+      f.opacity * (0.85 + Math.sin(f.pulse) * 0.15);
+
+    ctx.beginPath();
+
+    ctx.arc(
+      f.x,
+      f.y,
+      f.r,
+      0,
+      Math.PI * 2
+    );
+
+    deletingSpeed);  
     }  
   }  
 }  
